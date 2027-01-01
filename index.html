@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Worklog</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Worklog">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#1f3a5f">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <p id="backup-status" role="status" aria-live="polite"></p>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="tab active" data-tab="record" aria-pressed="true">Log hours</button>
+      <button type="button" class="tab" data-tab="invoices" aria-pressed="false">Invoices</button>
+      <button type="button" class="tab" data-tab="settings" aria-pressed="false">Settings</button>
+    </nav>
+
+    <section id="tab-record">
+    <h1>Log hours</h1>
+
+    <form id="entry-form" novalidate>
+      <label for="customer">Customer</label>
+      <select id="customer"></select>
+      <button type="button" id="new-customer-button" class="link">+ New customer</button>
+      <button type="button" id="edit-customer-button" class="link">Edit customer</button>
+
+      <section id="customer-panel" class="panel" hidden>
+        <h2 id="customer-heading">New customer</h2>
+        <label for="customer-name">Name</label>
+        <input id="customer-name" type="text" autocomplete="off">
+        <label for="customer-email">Billing email</label>
+        <input id="customer-email" type="email" inputmode="email" autocomplete="off" autocapitalize="none">
+        <label for="customer-rate">Hourly rate ($)</label>
+        <input id="customer-rate" type="text" inputmode="decimal" placeholder="55">
+        <div class="row">
+          <button type="button" id="customer-save" class="primary">Add customer</button>
+          <button type="button" id="customer-cancel">Cancel</button>
+          <button type="button" id="customer-remove" hidden>Remove customer</button>
+        </div>
+      </section>
+
+      <div id="site-field" hidden>
+        <label for="site">Site (optional)</label>
+        <select id="site"></select>
+      </div>
+      <button type="button" id="new-site-button" class="link" hidden>+ New site</button>
+
+      <section id="site-panel" class="panel" hidden>
+        <h2>New site</h2>
+        <label for="site-address">Site address</label>
+        <input id="site-address" type="text" autocomplete="off">
+        <div class="row">
+          <button type="button" id="site-save" class="primary">Add site</button>
+          <button type="button" id="site-cancel">Cancel</button>
+        </div>
+      </section>
+
+      <label for="date">Date</label>
+      <input id="date" type="date">
+
+      <div class="row">
+        <div>
+          <label for="from">From (optional)</label>
+          <input id="from" type="time">
+        </div>
+        <div>
+          <label for="to">To (optional)</label>
+          <input id="to" type="time">
+        </div>
+      </div>
+      <p id="times-hint" class="note" role="status" aria-live="polite"></p>
+      <label for="break">Break (lunch)</label>
+      <select id="break">
+        <option value="0">No break</option>
+        <option value="15">15 minutes</option>
+        <option value="30">30 minutes</option>
+        <option value="45">45 minutes</option>
+        <option value="60">1 hour</option>
+        <option value="90">1 hour 30 minutes</option>
+      </select>
+
+      <label for="hours">Hours worked</label>
+      <div class="row hours-row">
+        <button type="button" id="hours-down" aria-label="Half an hour less">−½</button>
+        <input id="hours" type="text" inputmode="decimal" placeholder="0">
+        <button type="button" id="hours-up" aria-label="Half an hour more">+½</button>
+      </div>
+
+      <label for="note">What you did (tap the microphone on the keyboard to talk)</label>
+      <textarea id="note" rows="3"></textarea>
+
+      <button type="submit" id="save" class="primary big">Save day</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2>Past days</h2>
+    <ol id="entries"></ol>
+    <p id="empty" hidden>No days recorded yet.</p>
+    </section>
+
+    <section id="tab-invoices" hidden>
+      <div id="inv-list-view">
+        <h1>Invoices</h1>
+        <h2>Make an invoice</h2>
+        <label for="inv-customer">Customer</label>
+        <select id="inv-customer"></select>
+        <div class="row">
+          <div><label for="inv-from">From</label><input id="inv-from" type="date"></div>
+          <div><label for="inv-to">To</label><input id="inv-to" type="date"></div>
+        </div>
+        <p id="inv-preview" class="note" role="status" aria-live="polite"></p>
+        <label for="inv-date">Invoice date</label>
+        <input id="inv-date" type="date">
+        <button type="button" id="inv-make" class="primary big">Make invoice</button>
+        <p id="inv-message" role="status" aria-live="polite"></p>
+        <h2>All invoices</h2>
+        <ol id="inv-list" class="plain"></ol>
+        <p id="inv-empty">No invoices yet.</p>
+        <details id="inv-finished" hidden>
+          <summary id="inv-finished-title">Finished invoices</summary>
+          <p class="note">Archived, paid, void and replaced invoices. Nothing here is deleted.</p>
+          <ol id="inv-finished-list" class="plain"></ol>
+        </details>
+      </div>
+      <div id="inv-detail" hidden></div>
+    </section>
+
+    <section id="tab-settings" hidden>
+      <h1>Settings</h1>
+      <p><a id="open-guide" class="button big" href="guide.html">User guide</a></p>
+      <p class="note">These go on every invoice. They stay on this phone.</p>
+      <label for="set-businessName">Business name on the invoice</label>
+      <input id="set-businessName" type="text" autocomplete="off">
+      <label for="set-businessAddress">Business address (one line per row)</label>
+      <textarea id="set-businessAddress" rows="3"></textarea>
+      <label for="set-businessEmail">Business email</label>
+      <input id="set-businessEmail" type="email" inputmode="email" autocapitalize="none" autocomplete="off">
+      <label for="set-paymentLines">Payment details (account name and number)</label>
+      <textarea id="set-paymentLines" rows="3"></textarea>
+      <label for="set-contactLine">Contact line at the bottom</label>
+      <input id="set-contactLine" type="text" autocomplete="off">
+      <label for="set-jamieEmail">Jamie's email</label>
+      <input id="set-jamieEmail" type="email" inputmode="email" autocapitalize="none" autocomplete="off">
+      <button type="button" id="settings-save" class="primary big">Save settings</button>
+      <p id="settings-message" role="status" aria-live="polite"></p>
+
+      <h2>Backup to Google Sheet</h2>
+      <p id="sheet-status" class="note"></p>
+      <label for="set-sheetLink">Paste the backup link Jamie sent</label>
+      <input id="set-sheetLink" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false">
+      <div class="row">
+        <button type="button" id="sheet-connect" class="primary">Connect</button>
+        <button type="button" id="sheet-disconnect">Disconnect</button>
+      </div>
+      <p id="sheet-message" role="status" aria-live="polite"></p>
+
+      <h2>Clear test days</h2>
+      <p class="note">Deletes every day you've recorded that isn't on an invoice yet. Use this after testing. Days on invoices stay.</p>
+      <button type="button" id="start-fresh" class="big">Delete all unbilled days</button>
+      <p id="fresh-message" role="status" aria-live="polite"></p>
+
+      <h2>Clear all test data</h2>
+      <p class="note">For going live. Removes every day and every invoice on this phone. Your settings, customers and backup link stay. Invoice numbering will start again at 2027-001. Nothing is changed in Google.</p>
+      <button type="button" id="clear-all" class="big">Delete all days and invoices</button>
+      <p id="clear-message" role="status" aria-live="polite"></p>
+    </section>
+    <p class="note" id="version">Version 22</p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Worklog user guide</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f3a5f">
+  <style>
+    body { font: 18px/1.5 -apple-system, Arial, sans-serif; margin: 0; color: #1b1b1b; background: #fff; }
+    main { max-width: 40rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+    h1 { color: #1f3a5f; font-size: 1.7rem; }
+    h2 { color: #1f3a5f; font-size: 1.3rem; margin-top: 2rem; border-top: 2px solid #e8edf4; padding-top: 1rem; }
+    h3 { font-size: 1.1rem; margin-bottom: .2rem; }
+    .back { display: inline-block; padding: .7rem 1rem; background: #1f3a5f; color: #fff; border-radius: .5rem; text-decoration: none; font-weight: 600; }
+    .note { background: #e8edf4; border-left: 6px solid #1f3a5f; padding: .6rem .9rem; margin: 1rem 0; }
+    img { width: 100%; height: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { border: 1px solid #bbb; padding: .5rem; text-align: left; vertical-align: top; }
+    th { background: #1f3a5f; color: #fff; }
+    td:first-child { font-weight: 600; background: #e8edf4; }
+    li { margin-bottom: .4rem; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">&larr; Back to the app</a>
+  <h1>User guide</h1>
+  <p><strong>Record the hours. Make the invoice. Keep a backup.</strong></p>
+  <div class="note">Richard records each day and sends the invoice. Jamie gets each invoice by email with a link to the Google Sheet. She fixes the days if needed and picks Approved in the sheet. She can also mark invoices Paid or Void there. The app works with no signal: days are saved on the phone first and backed up when there is signal.</div>
+
+  <h2>The big picture</h2>
+  <img src="guide-flow.png" alt="Log the day, make the invoice and email it to Jamie. Jamie checks the PDF, changes days if needed and selects Approved in the sheet. Richard checks the approval in the app, sends and locks the invoice.">
+
+  <h2>1. Log your hours (Richard)</h2>
+  <p>Do this at the end of each day you work.</p>
+  <h3>First time only</h3>
+  <ol>
+    <li>Tap <b>+ New customer</b>.</li>
+    <li>Type the name, email and hourly rate. Tap <b>Add customer</b>.</li>
+    <li>Job at a different address? Tap <b>+ New site</b>.</li>
+  </ol>
+  <p>To change a rate or email, pick the customer and tap <b>Edit customer</b>. Days already logged keep their old rate. A customer with no days can be removed there too.</p>
+  <h3>Every day</h3>
+  <ol>
+    <li>Pick the customer.</li>
+    <li>Pick <b>From</b> (start). <b>To</b> fills in. Change it to your finish time.</li>
+    <li>Pick a <b>Break</b> if you had one. It is taken off the hours.</li>
+    <li>Check the <b>Hours</b>. Type a short note. The microphone on the keyboard can speak it.</li>
+    <li>Tap <b>Save day</b>.</li>
+  </ol>
+  <div class="note">Wrong day? Under Past days tap <b>Remove day</b> and log it again. A day already on an invoice cannot be removed.</div>
+
+  <h2>2. Make the invoice (Richard)</h2>
+  <ol>
+    <li>Go to <b>Invoices</b>. Pick the customer.</li>
+    <li>Tap <b>Make invoice</b>. Check it. You can change hours, wording and the date.</li>
+    <li>Tap <b>Copy address</b>, then <b>Send to Jamie for review</b>. Choose email, paste the address in To, send.</li>
+    <li>Jamie checks it in the Google Sheet. Reopen the app to check for her changes. A line you edited on the invoice won't update from the sheet.</li>
+    <li>When you see <b>✔ Approved by Jamie</b>, check the invoice, then tap <b>Copy address</b> and <b>Send to the customer</b>. Paste the address into To. (No tick? Jamie can tell you it is approved: tap <b>Jamie approved it</b>.)</li>
+    <li>After it is sent, tap <b>I sent it, lock the invoice</b>.</li>
+  </ol>
+  <div class="note">Locked invoices cannot change. They are saved to Google Drive. If one is wrong, tap <b>Make a replacement</b>.</div>
+
+  <h2>3. Check the invoice (Jamie)</h2>
+  <ol>
+    <li>Check the PDF Richard emails, and open the sheet link in the email.</li>
+    <li>Find the invoice number on the Entries tab. To make changes, edit the day's Hours or Note. Richard should check the updated invoice before sending it.</li>
+    <li>When it is right, pick <b>Approved</b> in the Status column on that invoice's row in the Invoices tab. Richard's app shows the approval when it next syncs.</li>
+  </ol>
+  <div class="note">Never delete rows in the sheet. To remove a day, pick <b>Deleted</b> in its Status column.</div>
+
+  <h2>After the invoice is sent</h2>
+  <img src="guide-status.png" alt="Invoice life: draft, approved, sent and locked, backed up. Then Paid, Archived, Void or Replaced.">
+  <table>
+    <tr><th>What</th><th>How</th><th>Result</th></tr>
+    <tr><td>Paid</td><td>Pick Paid in the Invoices tab Status column of the sheet.</td><td>Invoice and its days move to Finished invoices.</td></tr>
+    <tr><td>Archive</td><td>Tap Archive on a sent invoice (once its PDF is in Drive).</td><td>Hidden. Tap Bring it back if a mistake.</td></tr>
+    <tr><td>Void</td><td>Pick Void in the sheet for an invoice that is no good.</td><td>Hidden, its days are free again, its number is never reused.</td></tr>
+    <tr><td>Replace</td><td>Tap Make a replacement on a sent invoice.</td><td>A new draft with the next number. The old one stays, marked Replaced.</td></tr>
+  </table>
+  <p>Nothing is ever deleted. Finished invoices wait in a list at the bottom of the Invoices tab.</p>
+
+  <h2>What the backup messages mean</h2>
+  <table>
+    <tr><th>Message</th><th>What to do</th></tr>
+    <tr><td>All days are backed up</td><td>Nothing. Everything is in the Google Sheet.</td></tr>
+    <tr><td>Waiting to back up</td><td>Open the app with signal. It will send.</td></tr>
+    <tr><td>Backup is not working</td><td>The message says why. Tell your support person.</td></tr>
+    <tr><td>Not connected</td><td>Add the backup link in Settings.</td></tr>
+  </table>
+
+  <h2>Quick fixes</h2>
+  <ul>
+    <li><b>Hours did not fill in:</b> pick From, then To. To must be later than From.</li>
+    <li><b>Make invoice says no days:</b> every day may already be on an invoice. The line under the dates explains.</li>
+    <li><b>App looks old after an update:</b> close it fully and open it two or three times.</li>
+    <li><b>Never clear the browser's site data.</b> It deletes the days and invoices on the phone.</li>
+  </ul>
+  <p><a class="back" href="index.html">&larr; Back to the app</a></p>
+</main>
+</body>
+</html>
